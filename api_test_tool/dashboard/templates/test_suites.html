@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测试套件 - API测试工具</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-code me-2"></i>API测试工具
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item active">
+                        <a class="nav-link" href="/test-suites">
+                            <i class="fas fa-vial me-1"></i>测试套件
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/config">
+                            <i class="fas fa-cog me-1"></i>配置管理
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/mock-server">
+                            <i class="fas fa-server me-1"></i>Mock服务器
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        <h1 class="mb-4">测试套件管理</h1>
+        
+        <!-- 添加测试用例表单 -->
+        <div class="card mb-5">
+            <div class="card-header">
+                <h3>添加测试用例</h3>
+            </div>
+            <div class="card-body">
+                <form action="/add-test-case" method="POST">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="suite_name">套件名称</label>
+                                <input type="text" class="form-control" id="suite_name" name="suite_name" required>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="test_name">测试名称</label>
+                                <input type="text" class="form-control" id="test_name" name="test_name" required>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="form-group">
+                                <label for="method">HTTP方法</label>
+                                <select class="form-control" id="method" name="method">
+                                    <option value="GET">GET</option>
+                                    <option value="POST">POST</option>
+                                    <option value="PUT">PUT</option>
+                                    <option value="DELETE">DELETE</option>
+                                    <option value="PATCH">PATCH</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="endpoint">端点</label>
+                                <input type="text" class="form-control" id="endpoint" name="endpoint" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="json_data">JSON数据 (可选)</label>
+                                <textarea class="form-control" id="json_data" name="json_data" rows="3" placeholder='{"key": "value"}'></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary mt-3">添加测试用例</button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- 性能测试表单 -->
+        <div class="card mb-5">
+            <div class="card-header">
+                <h3>性能测试</h3>
+            </div>
+            <div class="card-body">
+                <form id="performance-test-form">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="perf_endpoint">端点</label>
+                                <input type="text" class="form-control" id="perf_endpoint" name="endpoint" required>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="form-group">
+                                <label for="perf_method">HTTP方法</label>
+                                <select class="form-control" id="perf_method" name="method">
+                                    <option value="GET">GET</option>
+                                    <option value="POST">POST</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="form-group">
+                                <label for="iterations">迭代次数</label>
+                                <input type="number" class="form-control" id="iterations" name="iterations" value="10" min="1">
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="form-group">
+                                <label for="concurrency">并发数</label>
+                                <input type="number" class="form-control" id="concurrency" name="concurrency" value="2" min="1">
+                            </div>
+                        </div>
+                        <div class="col-md-2 d-flex align-items-end">
+                            <button type="submit" class="btn btn-success w-100">运行性能测试</button>
+                        </div>
+                    </div>
+                </form>
+                <div id="performance-result" class="mt-4"></div>
+            </div>
+        </div>
+        
+        <!-- 测试套件列表 -->
+        <div class="mt-5">
+            <h2>测试套件</h2>
+            {% if suites %}
+                {% for suite_name, test_cases in suites.items() %}
+                    <div class="card mb-4">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h3>{{ suite_name }}</h3>
+                            <form action="/run-suite/{{ suite_name }}" method="POST" class="run-suite-form">
+                                <div class="input-group">
+                                    <input type="text" class="form-control" name="base_url" placeholder="API基础URL" value="https://jsonplaceholder.typicode.com">
+                                    <button type="submit" class="btn btn-success run-btn">运行套件</button>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                {% for test_name, test_config in test_cases.items() %}
+                                    <div class="col-md-4 mb-3">
+                                        <div class="card test-case-card shadow-sm">
+                                            <div class="card-body">
+                                                <h5 class="card-title">{{ test_name }}</h5>
+                                                <p class="card-text">
+                                                    <strong>方法:</strong> {{ test_config['method'] }}<br>
+                                                    <strong>端点:</strong> {{ test_config['endpoint'] }}
+                                                </p>
+                                                {% if test_config.get('json') %}
+                                                    <div class="mt-2">
+                                                        <strong>JSON数据:</strong>
+                                                        <pre class="bg-light p-2 rounded text-sm">{{ test_config['json'] }}</pre>
+                                                    </div>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                            <div class="test-results mt-4" id="results-{{ suite_name }}"></div>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="alert alert-info">暂无测试套件，请添加测试用例。</div>
+            {% endif %}
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white py-6 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 text-center">
+                    <h4 class="mb-3">API测试工具</h4>
+                    <p>一个功能强大的API测试工具，支持多种测试场景和高级功能</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <h4 class="mb-3">快速链接</h4>
+                    <ul class="list-unstyled">
+                        <li><a href="/" class="text-white">首页</a></li>
+                        <li><a href="/test-suites" class="text-white">测试套件</a></li>
+                        <li><a href="/config" class="text-white">配置管理</a></li>
+                        <li><a href="/mock-server" class="text-white">Mock服务器</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 text-center">
+                    <h4 class="mb-3">联系我们</h4>
+                    <p>邮箱: support@api-test-tool.com</p>
+                    <p>电话: +86 123 4567 8910</p>
+                </div>
+            </div>
+            <div class="mt-4 text-center">
+                <p>&copy; 2026 API测试工具 - 控制面板</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 运行测试套件
+        $(document).on('submit', '.run-suite-form', function(e) {
+            e.preventDefault();
+            const form = $(this);
+            const suiteName = form.attr('action').split('/').pop();
+            const baseUrl = form.find('input[name="base_url"]').val();
+            const resultsDiv = $(`#results-${suiteName}`);
+            
+            resultsDiv.html('<div class="alert alert-info">正在运行测试套件...</div>');
+            
+            $.ajax({
+                url: form.attr('action'),
+                method: 'POST',
+                data: form.serialize(),
+                dataType: 'json',
+                success: function(response) {
+                    if (response.success) {
+                        let resultsHtml = '<div class="alert alert-success">测试套件运行成功！</div>';
+                        resultsHtml += '<div class="mt-3"><h4>测试结果：</h4>';
+                        
+                        response.results.forEach((result, index) => {
+                            const statusClass = result.success ? 'text-success' : 'text-danger';
+                            const statusText = result.success ? '通过' : '失败';
+                            
+                            resultsHtml += `
+                                <div class="card mb-2">
+                                    <div class="card-body">
+                                        <h5 class="card-title">测试 ${index + 1}: ${result.test_name}</h5>
+                                        <p class="card-text">
+                                            <strong>方法:</strong> ${result.method}<br>
+                                            <strong>URL:</strong> ${result.url}<br>
+                                            <strong>状态码:</strong> ${result.status_code}<br>
+                                            <strong>响应时间:</strong> ${result.response_time}ms<br>
+                                            <strong>状态:</strong> <span class="${statusClass}">${statusText}</span>
+                                        </p>
+                                        ${result.response_json ? `<pre class="bg-light p-2 rounded">${JSON.stringify(result.response_json, null, 2)}</pre>` : ''}
+                                    </div>
+                                </div>
+                            `;
+                        });
+                        
+                        resultsHtml += '</div>';
+                        resultsDiv.html(resultsHtml);
+                    } else {
+                        resultsDiv.html('<div class="alert alert-danger">测试套件运行失败！</div>');
+                    }
+                },
+                error: function() {
+                    resultsDiv.html('<div class="alert alert-danger">请求失败，请重试。</div>');
+                }
+            });
+        });
+        
+        // 运行性能测试
+        $(document).on('submit', '#performance-test-form', function(e) {
+            e.preventDefault();
+            const form = $(this);
+            const resultDiv = $('#performance-result');
+            
+            resultDiv.html('<div class="alert alert-info">正在运行性能测试...</div>');
+            
+            $.ajax({
+                url: '/performance-test',
+                method: 'POST',
+                data: form.serialize(),
+                dataType: 'json',
+                success: function(response) {
+                    if (response.success) {
+                        const report = response.report;
+                        let resultHtml = '<div class="alert alert-success">性能测试完成！</div>';
+                        resultHtml += `
+                            <div class="card mt-3">
+                                <div class="card-body">
+                                    <h4>性能测试报告</h4>
+                                    <table class="table table-bordered">
+                                        <tr>
+                                            <th>总迭代次数</th>
+                                            <td>${report.total_iterations}</td>
+                                        </tr>
+                                        <tr>
+                                            <th>并发数</th>
+                                            <td>${report.concurrency}</td>
+                                        </tr>
+                                        <tr>
+                                            <th>总执行时间</th>
+                                            <td>${report.total_time}ms</td>
+                                        </tr>
+                                        <tr>
+                                            <th>平均响应时间</th>
+                                            <td>${report.average_response_time}ms</td>
+                                        </tr>
+                                        <tr>
+                                            <th>成功率</th>
+                                            <td>${report.success_rate.toFixed(2)}%</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        `;
+                        resultDiv.html(resultHtml);
+                    } else {
+                        resultDiv.html('<div class="alert alert-danger">性能测试失败！</div>');
+                    }
+                },
+                error: function() {
+                    resultDiv.html('<div class="alert alert-danger">请求失败，请重试。</div>');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

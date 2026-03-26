@@ -1,0 +1,14 @@
+timestamp,test_name,method,url,status_code,response_time,success,error,attempt
+2026-03-26T22:11:43.336724,,GET,https://jsonplaceholder.typicode.com/posts/1,200,946.29,True,,0
+2026-03-26T22:11:45.440152,,POST,https://jsonplaceholder.typicode.com/posts,201,2102.98,True,,0
+2026-03-26T22:11:47.637517,,PUT,https://jsonplaceholder.typicode.com/posts/1,200,2195.83,True,,0
+2026-03-26T22:11:48.954098,,DELETE,https://jsonplaceholder.typicode.com/posts/1,200,1315.5,True,,0
+2026-03-26T22:11:50.417086,GetPost1,GET,https://jsonplaceholder.typicode.com/posts/1,200,1460.4,True,,0
+2026-03-26T22:11:51.995207,CreatePost,POST,https://jsonplaceholder.typicode.com/posts,201,3036.99,True,,0
+2026-03-26T22:11:54.447001,DeletePost,DELETE,https://jsonplaceholder.typicode.com/posts/1,200,2450.73,True,,0
+2026-03-26T22:11:54.693487,UpdatePost,PUT,https://jsonplaceholder.typicode.com/posts/1,200,4273.4,True,,0
+2026-03-26T22:11:55.921272,,GET,https://jsonplaceholder.typicode.com/posts/1,200,1224.67,True,,0
+2026-03-26T22:11:55.944847,,GET,https://jsonplaceholder.typicode.com/posts/1,200,1249.8,True,,0
+2026-03-26T22:11:56.957194,,GET,https://jsonplaceholder.typicode.com/posts/1,200,1011.84,True,,0
+2026-03-26T22:11:57.699481,,GET,https://jsonplaceholder.typicode.com/posts/1,200,1778.21,True,,0
+2026-03-26T22:12:33.207658,,GET,https://jsonplaceholder.typicode.com/posts/1,200,1929.69,True,,1

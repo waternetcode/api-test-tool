@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API测试工具控制面板</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-code mr-2"></i>API测试工具
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/test-suites">
+                            <i class="fas fa-vial mr-1"></i>测试套件
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/config">
+                            <i class="fas fa-cog mr-1"></i>配置管理
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/mock-server">
+                            <i class="fas fa-server mr-1"></i>Mock服务器
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-section">
+        <div class="container text-center">
+            <div class="fade-in">
+                <i class="fas fa-code-branch fa-4x mb-4"></i>
+                <h1 class="display-4">API测试工具控制面板</h1>
+                <p class="lead mt-4">一个功能强大的API测试工具，支持多种测试场景和高级功能</p>
+                <div class="mt-6">
+                    <a href="/test-suites" class="btn btn-gradient btn-lg me-3">
+                        <i class="fas fa-play-circle me-2"></i>开始测试
+                    </a>
+                    <a href="/config" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-cog me-2"></i>配置设置
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5">
+        <div class="container">
+            <div class="card-grid">
+                <div class="card card-shadow rounded-lg p-4 fade-in">
+                    <div class="card-body text-center">
+                        <div class="mb-4 text-primary">
+                            <i class="fas fa-vial fa-3x"></i>
+                        </div>
+                        <h3 class="card-title">测试套件</h3>
+                        <p class="card-text">创建和管理测试套件，执行API测试</p>
+                        <a href="/test-suites" class="btn btn-primary mt-3">
+                            <i class="fas fa-arrow-right me-2"></i>查看测试套件
+                        </a>
+                    </div>
+                </div>
+                <div class="card card-shadow rounded-lg p-4 fade-in" style="animation-delay: 0.1s;">
+                    <div class="card-body text-center">
+                        <div class="mb-4 text-secondary">
+                            <i class="fas fa-cog fa-3x"></i>
+                        </div>
+                        <h3 class="card-title">配置管理</h3>
+                        <p class="card-text">管理API测试工具的配置</p>
+                        <a href="/config" class="btn btn-primary mt-3">
+                            <i class="fas fa-arrow-right me-2"></i>查看配置
+                        </a>
+                    </div>
+                </div>
+                <div class="card card-shadow rounded-lg p-4 fade-in" style="animation-delay: 0.2s;">
+                    <div class="card-body text-center">
+                        <div class="mb-4 text-success">
+                            <i class="fas fa-server fa-3x"></i>
+                        </div>
+                        <h3 class="card-title">Mock服务器</h3>
+                        <p class="card-text">启动和管理Mock服务器</p>
+                        <a href="/mock-server" class="btn btn-primary mt-3">
+                            <i class="fas fa-arrow-right me-2"></i>查看Mock服务器
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-6">功能特性</h2>
+            <div class="card-grid">
+                <div class="card card-shadow p-4 fade-in">
+                    <div class="mb-3 text-primary">
+                        <i class="fas fa-exchange-alt fa-2x"></i>
+                    </div>
+                    <h4>完整的HTTP方法支持</h4>
+                    <p>GET、POST、PUT、DELETE、PATCH等</p>
+                </div>
+                <div class="card card-shadow p-4 fade-in" style="animation-delay: 0.1s;">
+                    <div class="mb-3 text-secondary">
+                        <i class="fas fa-file-code fa-2x"></i>
+                    </div>
+                    <h4>模板渲染系统</h4>
+                    <p>使用Jinja2模板引擎，支持变量</p>
+                </div>
+                <div class="card card-shadow p-4 fade-in" style="animation-delay: 0.2s;">
+                    <div class="mb-3 text-success">
+                        <i class="fas fa-lock fa-2x"></i>
+                    </div>
+                    <h4>认证系统</h4>
+                    <p>支持Basic、Bearer Token和API Key</p>
+                </div>
+                <div class="card card-shadow p-4 fade-in" style="animation-delay: 0.3s;">
+                    <div class="mb-3 text-warning">
+                        <i class="fas fa-globe fa-2x"></i>
+                    </div>
+                    <h4>环境管理</h4>
+                    <p>创建和切换不同的测试环境</p>
+                </div>
+                <div class="card card-shadow p-4 fade-in" style="animation-delay: 0.4s;">
+                    <div class="mb-3 text-primary">
+                        <i class="fas fa-variable fa-2x"></i>
+                    </div>
+                    <h4>变量系统</h4>
+                    <p>支持设置和使用变量</p>
+                </div>
+                <div class="card card-shadow p-4 fade-in" style="animation-delay: 0.5s;">
+                    <div class="mb-3 text-secondary">
+                        <i class="fas fa-hook fa-2x"></i>
+                    </div>
+                    <h4>钩子系统</h4>
+                    <p>支持请求前后的自定义钩子</p>
+                </div>
+                <div class="card card-shadow p-4 fade-in" style="animation-delay: 0.6s;">
+                    <div class="mb-3 text-success">
+                        <i class="fas fa-check-circle fa-2x"></i>
+                    </div>
+                    <h4>高级断言系统</h4>
+                    <p>支持多种断言类型</p>
+                </div>
+                <div class="card card-shadow p-4 fade-in" style="animation-delay: 0.7s;">
+                    <div class="mb-3 text-warning">
+                        <i class="fas fa-database fa-2x"></i>
+                    </div>
+                    <h4>数据驱动测试</h4>
+                    <p>支持使用数据集运行测试</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white py-6">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 text-center">
+                    <h4 class="mb-3">API测试工具</h4>
+                    <p>一个功能强大的API测试工具，支持多种测试场景和高级功能</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <h4 class="mb-3">快速链接</h4>
+                    <ul class="list-unstyled">
+                        <li><a href="/" class="text-white">首页</a></li>
+                        <li><a href="/test-suites" class="text-white">测试套件</a></li>
+                        <li><a href="/config" class="text-white">配置管理</a></li>
+                        <li><a href="/mock-server" class="text-white">Mock服务器</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 text-center">
+                    <h4 class="mb-3">联系我们</h4>
+                    <p>邮箱: support@api-test-tool.com</p>
+                    <p>电话: +86 123 4567 8910</p>
+                </div>
+            </div>
+            <div class="mt-4 text-center">
+                <p>&copy; 2026 API测试工具 - 控制面板</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,5 @@
+timestamp,method,url,status_code,response_time,success,error
+2026-03-26T22:03:07.500419,GET,https://jsonplaceholder.typicode.com/posts/1,200,3378.08,True,
+2026-03-26T22:03:08.805156,POST,https://jsonplaceholder.typicode.com/posts,201,1303.86,True,
+2026-03-26T22:03:10.575611,PUT,https://jsonplaceholder.typicode.com/posts/1,200,1770.09,True,
+2026-03-26T22:03:14.811573,DELETE,https://jsonplaceholder.typicode.com/posts/1,200,4235.96,True,

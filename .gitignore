@@ -1,0 +1,34 @@
+# 虚拟环境
+venv/
+env/
+
+# 依赖包
+__pycache__/
+*.pyc
+
+# 配置文件
+config.yaml
+
+# 测试文件
+.pytest_cache/
+coverage.xml
+
+# IDE文件
+.vscode/
+.idea/
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
+
+# 日志文件
+*.log
+
+# 临时文件
+*.tmp
+*.temp
+
+# 构建文件
+build/
+dist/
+*.egg-info/

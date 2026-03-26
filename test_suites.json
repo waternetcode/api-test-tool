@@ -1,0 +1,31 @@
+{
+  "UserPosts": {
+    "GetPost1": {
+      "method": "GET",
+      "endpoint": "/posts/1"
+    },
+    "CreatePost": {
+      "method": "POST",
+      "endpoint": "/posts",
+      "json": {
+        "title": "Test",
+        "body": "Test",
+        "userId": 1
+      }
+    },
+    "UpdatePost": {
+      "method": "PUT",
+      "endpoint": "/posts/1",
+      "json": {
+        "id": 1,
+        "title": "Updated",
+        "body": "Updated",
+        "userId": 1
+      }
+    },
+    "DeletePost": {
+      "method": "DELETE",
+      "endpoint": "/posts/1"
+    }
+  }
+}
